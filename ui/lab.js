@@ -97,7 +97,7 @@ function llDecision({zh,model,plan,states,minute}, trail, forced) {
   </div></div>`;
 }
 
-function llEvidence({zh,proof},short) {
+function llEvidence({zh,proof,model,plan},short) {
   const t=(a,b)=>zh?b:a;
   const active=proof[short?"short":"complete"];
   const {verify,cite}=active;
@@ -109,6 +109,13 @@ function llEvidence({zh,proof},short) {
     short?"M4 12h16":"M3 6l2 2 3-4 M11 6h10 M3 13l2 2 3-4 M11 13h10 M11 20h10"
   ];
   const labels=[t("Map","平面圖"),t("Log","通報"),t("Rules","規則")];
+  const sensitivity=short && ok ? [model.expires,model.expires+1].map(expires=>{
+    const s=snapshot({...model,expires},6).map(x=>x.value).join("");
+    const a=plan(s);
+    const name=a.kind==="check"?edgeName(a.ask):a.kind==="blocked"?t("Blocked","中斷"):t("Confirmed","通行");
+    const label=expires===model.expires?t("Recorded","原始規則"):t("Hypothetical","假設情境");
+    return `<li><span>${label} · ${expires}${t(" min"," 分鐘")}</span><strong>${name}</strong></li>`;
+  }).join(""):"";
   const fields=[["receiptId",verify.receiptId],["integrity",verify.integrity],["decision",verify.decision],
     ["byteSha256",verify.byteSha256],["stateRoot",verify.stateRoot],["bundleSha256",cite.bundleSha256]];
   return `<div class="ll-line">
@@ -123,8 +130,10 @@ function llEvidence({zh,proof},short) {
     <div class="ll-explain">
       <b class="${ok?"ll-good":"ll-bad"}">${ok?t("✓ Receipt verified","✓ 收據已驗證"):t("Verification unavailable","未能驗證")}</b>
       <p>${!ok?t("Withhold the answer.","暫不提供路線。"):short?
-        t("Stop here. Without the rules we cannot decide when a report expires or whether stairs count. A valid receipt can still describe an incomplete search.","暫不指路。少了規則，便無從判斷通報何時失效、樓梯是否合用。搜尋收據有效仍可能漏掉關鍵資料。"):
+        t("Withhold the route. The map already excludes stairs, but the search omitted expiry and conflict rules. The simulation above uses all three cards.","暫不指路。平面圖已排除樓梯，但搜尋漏掉了通報時效和衝突處理規則。上方模擬使用完整三張卡。"):
         t("The planner can evaluate the log. The rules exclude stairs and expire reports after six minutes. Switch to two results to see how a verified search can lose that context.","資料足以開始推演。規則指定排除樓梯，通報滿六分鐘失效。切到兩筆，就能看見哪份關鍵資料落在搜尋結果之外。")}</p>
+      ${sensitivity?`<div class="ll-expiry"><b>${t("First call at 09:06 · original log","09:06 第一通問誰？使用原始通報")}</b>
+        <ul>${sensitivity}</ul><small>${t("Only the lifetime changes. Seven minutes is an illustration outside the pack.","只改變通報有效期。七分鐘為額外推演，未收錄在資料包中。")}</small></div>`:""}
     </div>
   </div>
   <details><summary>${t("Saved CLI verification and citation details","檢視已儲存的 CLI 驗證與引用紀錄")}</summary>
@@ -230,6 +239,11 @@ function renderLab(ctx) {
     .llab .ll-card.ll-empty{color:#b23924;border:1px dashed currentColor;background:transparent}
     .llab .ll-empty svg{color:inherit}
     .llab .ll-explain{display:grid;gap:6px}
+    .llab .ll-expiry{background:#f0f2fb;padding:14px 16px;border-radius:12px;font-size:14px}
+    .llab .ll-expiry ul{padding:0;margin:8px 0;list-style:none}
+    .llab .ll-expiry li{border-top:1px solid #d5daea;padding:5px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px}
+    .llab .ll-expiry strong{color:var(--lb)}
+    .llab .ll-expiry small{font-size:12px}
     .llab summary{cursor:pointer;font-size:13px;color:var(--ld);width:fit-content}
     .llab dl{padding:10px 0}
     .llab dt{font-size:13px;color:var(--ld);margin-top:6px}
