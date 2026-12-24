@@ -36,7 +36,16 @@ The keyword is `Foxglove`. A valid receipt attests to the recorded retrieval. Wh
 | 3 | [Map](cards/map.md), [log](cards/log.md), [rules](cards/rules.md) | [allow](proof/complete-output.json) | Evaluate the snapshot |
 | 2 | Map and log | [allow](proof/short-output.json) | Abstain because the rules are missing |
 
-At limit 2 the map still shows an apparently wonderful one-minute shortcut. The missing rules determine whether stairs count and how long observations last. The replay never fills a gap by silently reading the source tree.
+The map already rules out stairs. What the shorter search cannot tell us is how long a report remains usable or what to do when equally recent observations disagree. The replay never fills that gap by reading local cards.
+
+**Why does one missing rule matter?** Run `node demo.mjs --compare`. Use the original 09:06 log and keep the conflict rule fixed. Only the six-minute lifetime is in the pack. The second row is a hypothetical alternative to show the cost of guessing.
+
+| Report lifetime | West lift | East lift | First check | Worst case |
+|---|---|---|---|---|
+| 6 minutes, recorded | Expired | Expired | East lift | 3 calls |
+| 7 minutes, hypothetical | Open | Closed | Gallery | 1 call |
+
+Both decisions use the same map and log. At seven minutes the 09:00 observations still count, so only the conflicting Gallery reports matter. An agent lacking the policy must abstain.
 
 **Pinned artifact** · [foxglove.v5](proof/foxglove.v5) · [policy](proof/policy.json) · [pin](proof/pin.json)
 

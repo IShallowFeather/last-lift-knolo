@@ -112,7 +112,7 @@ export function describe(model, values, result) {
   if (result.kind === "blocked") return "Blocked even if all unknowns open. Closed cut: " + result.cut.map(label).join(", ");
   const {open,closed} = result.choices[0];
   return "Check " + label(result.ask) + " first. At most " + result.calls +
-    " calls including this one (open: " + open + " more, closed: " + closed +
+    (result.calls===1?" call":" calls")+" including this one (open: " + open + " more, closed: " + closed +
     " more). Unconfirmed links on the fastest possible route: " +
     result.hypothesis.path.filter(i => values[i] === "?").map(label).join(", ");
 }
