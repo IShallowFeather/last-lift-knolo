@@ -1,0 +1,89 @@
+[
+  {
+    "minute": 0,
+    "states": "++++-+-",
+    "result": {
+      "kind": "confirmed",
+      "calls": 0,
+      "route": {
+        "time": 6,
+        "path": [
+          0,
+          1,
+          2
+        ]
+      }
+    }
+  },
+  {
+    "minute": 6,
+    "states": "+??+?+-",
+    "result": {
+      "kind": "check",
+      "calls": 3,
+      "ask": 4,
+      "choices": [
+        {
+          "i": 4,
+          "open": 0,
+          "closed": 2,
+          "cost": 3
+        },
+        {
+          "i": 1,
+          "open": 2,
+          "closed": 1,
+          "cost": 3
+        },
+        {
+          "i": 2,
+          "open": 2,
+          "closed": 1,
+          "cost": 3
+        }
+      ],
+      "hypothesis": {
+        "time": 6,
+        "path": [
+          0,
+          1,
+          2
+        ]
+      }
+    }
+  },
+  {
+    "minute": 12,
+    "states": "?-??-??",
+    "result": {
+      "kind": "blocked",
+      "calls": 0,
+      "cut": [
+        1,
+        4
+      ],
+      "side": [
+        "Gate",
+        "West",
+        "East"
+      ]
+    }
+  },
+  {
+    "minute": 15,
+    "states": "?-+++-+",
+    "result": {
+      "kind": "confirmed",
+      "calls": 0,
+      "route": {
+        "time": 8,
+        "path": [
+          3,
+          4,
+          6,
+          2
+        ]
+      }
+    }
+  }
+]
