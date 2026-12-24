@@ -1,0 +1,24 @@
+{
+  "name": "last-lift-knolo",
+  "version": "1.0.0",
+  "description": "A local-first step-free routing example with replayable Knolo receipts.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node demo.mjs",
+    "replay": "node replay.mjs",
+    "verify": "node replay.mjs --verify"
+  },
+  "dependencies": {
+    "@knolo/box": "0.1.2",
+    "@knolo/cli": "6.2.11",
+    "@knolo/core": "6.2.4",
+    "@knolo/exchange": "0.1.2",
+    "@knolo/mcp": "0.2.4",
+    "@knolo/tools": "0.2.2"
+  }
+}
